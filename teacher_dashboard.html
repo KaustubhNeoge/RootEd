@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher Dashboard - RootEd</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"x
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #f1f8e9;
+        font-family: "Poppins", sans-serif;
+        color: #333;
+      } 
+      .card {
+        background-color: white;
+        border-radius: 1rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+      .tabs-list button {
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        font-weight: 500;
+        color: #6b7280;
+        transition: background-color 0.2s, color 0.2s;
+      }
+      .tabs-list button.active {
+        background-color: white;
+        color: #2e7d32;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+      .tabs-content {
+        display: none;
+      }
+      .tabs-content.active {
+        display: block;
+      }
+      .progress-bar {
+        background-color: #e5e7eb;
+        border-radius: 9999px;
+        overflow: hidden;
+        height: 0.75rem;
+      }
+      .progress-bar-fill {
+        height: 100%;
+        background-color: #2e7d32;
+        border-radius: 9999px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- Main Dashboard View -->
+    <div id="dashboard-view">
+      <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="flex items-center space-x-2">
+                <i class="fas fa-graduation-cap h-8 w-8 text-green-600"></i>
+                <span class="text-2xl font-bold text-green-600">RootEd</span>
+              </div>
+            </div>
+            <div class="flex items-center space-x-4">
+              <span class="badge bg-green-100 text-green-700"
+                >Teacher Portal</span
+              >
+              <button
+                class="flex items-center bg-white border border-gray-300 text-gray-700 px-3 py-1.5 rounded-md text-sm hover:bg-gray-50"
+                onclick="window.location.href = './login.html'"
+
+                >
+                <i class="fas fa-cog h-4 w-4 mr-2"></i>
+                Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-7xl mx-auto p-6 space-y-6" id="dashboard-content">
+        <!-- Content will be injected by JavaScript -->
+      </main>
+    </div>
+
+    <!-- Analytics View -->
+    <div id="analytics-view" class="hidden">
+      <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <button
+                id="back-to-dashboard"
+                class="flex items-center bg-white text-gray-700 px-3 py-1.5 rounded-md text-sm hover:bg-gray-100"
+              >
+                <i class="fas fa-arrow-left h-4 w-4 mr-1"></i>
+                Back
+              </button>
+              <div class="flex items-center space-x-2">
+                <i class="fas fa-chart-bar h-8 w-8 text-green-600"></i>
+                <span class="text-2xl font-bold text-green-600"
+                  >Analytics Dashboard</span
+                >
+              </div>
+            </div>
+            <div class="flex items-center space-x-4">
+              <button
+                class="flex items-center bg-white border border-gray-300 text-gray-700 px-3 py-1.5 rounded-md text-sm hover:bg-gray-50"
+              >
+                <i class="fas fa-download h-4 w-4 mr-2"></i>
+                Export Report
+              </button>
+              <button
+                class="flex items-center bg-white border border-gray-300 text-gray-700 px-3 py-1.5 rounded-md text-sm hover:bg-gray-50"
+              >
+                <i class="fas fa-cog h-4 w-4 mr-2"></i>
+                Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-7xl mx-auto p-6 space-y-6" id="analytics-content">
+        <!-- Analytics Content will be injected by JavaScript -->
+      </main>
+    </div>
+
+    <script>
+      // --- DATA ---
+      const MOCK_DATA = {
+        stats: [
+          {
+            label: "Active Students",
+            value: "125",
+            change: "+12%",
+            icon: "fa-users",
+            color: "bg-blue-500",
+          },
+          {
+            label: "Lesson Completion",
+            value: "85%",
+            change: "+5%",
+            icon: "fa-book-open",
+            color: "bg-green-500",
+          },
+          {
+            label: "Average Quiz Score",
+            value: "92%",
+            change: "+8%",
+            icon: "fa-award",
+            color: "bg-purple-500",
+          },
+        ],
+        recentActivity: [
+          {
+            student: "Aarav Sharma",
+            activity: "Linear Equations",
+            status: "Completed",
+            date: "2024-07-28",
+          },
+          {
+            student: "Diya Patel",
+            activity: "Force and Laws of Motion",
+            status: "In Progress",
+            date: "2024-07-28",
+          },
+          {
+            student: "Arjun Kumar",
+            activity: "Acids, Bases and Salts",
+            status: "Completed",
+            date: "2024-07-26",
+          },
+          {
+            student: "Kavya Singh",
+            activity: "Quadratic Equations",
+            status: "New",
+            date: "2024-07-27",
+          },
+        ],
+        quickActions: [
+          {
+            title: "Add/Upload Content",
+            icon: "fa-upload",
+            color: "bg-blue-500",
+            action: () => alert("Select a class to upload content"),
+          },
+          {
+            title: "Create Class",
+            icon: "fa-user-plus",
+            color: "bg-green-500",
+            action: () => alert("Create new class functionality"),
+          },
+          {
+            title: "Student Report",
+            icon: "fa-file-alt",
+            color: "bg-purple-500",
+            action: () => alert("Individual student reports"),
+          },
+          {
+            title: "View Analytics",
+            icon: "fa-chart-bar",
+            color: "bg-orange-500",
+            action: () => switchView("analytics"),
+          },
+        ],
+        monthlyProgress: [
+          { month: "Jan", math: 72, science: 68, overall: 70 },
+          { month: "Feb", math: 75, science: 71, overall: 73 },
+          { month: "Mar", math: 78, science: 74, overall: 76 },
+          { month: "Apr", math: 82, science: 79, overall: 80 },
+          { month: "May", math: 85, science: 82, overall: 83 },
+          { month: "Jun", math: 88, science: 85, overall: 86 },
+        ],
+        topicPerformance: [
+          {
+            topic: "Linear Equations",
+            completion: 95,
+            avgScore: 88,
+            difficulty: "Easy",
+          },
+          {
+            topic: "Force & Motion",
+            completion: 92,
+            avgScore: 85,
+            difficulty: "Medium",
+          },
+          {
+            topic: "Acids & Bases",
+            completion: 78,
+            avgScore: 75,
+            difficulty: "Hard",
+          },
+          {
+            topic: "Life Processes",
+            completion: 89,
+            avgScore: 87,
+            difficulty: "Easy",
+          },
+        ],
+        studentRankings: [
+          {
+            rank: 1,
+            name: "Aarav Sharma",
+            score: 95,
+            improvement: "+5%",
+            status: "Excellent",
+          },
+          {
+            rank: 2,
+            name: "Diya Patel",
+            score: 92,
+            improvement: "+3%",
+            status: "Excellent",
+          },
+          {
+            rank: 3,
+            name: "Arjun Kumar",
+            score: 89,
+            improvement: "+7%",
+            status: "Good",
+          },
+          {
+            rank: 4,
+            name: "Kavya Singh",
+            score: 86,
+            improvement: "+2%",
+            status: "Good",
+          },
+        ],
+        learningPaceData: [
+          { student: "Aarav", hoursSpent: 25, topicsCompleted: 12 },
+          { student: "Diya", hoursSpent: 22, topicsCompleted: 11 },
+          { student: "Arjun", hoursSpent: 28, topicsCompleted: 10 },
+          { student: "Kavya", hoursSpent: 30, topicsCompleted: 9 },
+          { student: "Rohan", hoursSpent: 35, topicsCompleted: 8 },
+          { student: "Ananya", hoursSpent: 32, topicsCompleted: 7 },
+        ],
+        subjectDistribution: [
+          { subject: "Mathematics", students: 45, color: "#4CAF50" },
+          { subject: "Science", students: 38, color: "#2196F3" },
+          { subject: "Both", students: 42, color: "#FF9800" },
+        ],
+        atRiskStudents: [
+          {
+            name: "Rohan Gupta",
+            risk: "High",
+            reasons: ["Low engagement", "Declining scores"],
+            recommendation: "One-on-one tutoring",
+          },
+          {
+            name: "Ishaan Verma",
+            risk: "Medium",
+            reasons: ["Missed assignments"],
+            recommendation: "Extra practice sessions",
+          },
+        ],
+      };
+
+      // --- STATE & RENDER LOGIC ---
+      document.addEventListener("DOMContentLoaded", () => {
+        renderDashboard();
+        renderAnalytics();
+
+        document
+          .getElementById("back-to-dashboard")
+          .addEventListener("click", () => switchView("dashboard"));
+
+        // Re-bind quick actions that switch views
+        const analyticsBtn = document.querySelector(
+          '[data-action="view-analytics"]'
+        );
+        if (analyticsBtn) {
+          analyticsBtn.addEventListener("click", () => switchView("analytics"));
+        }
+
+        // Bind tab switching
+        const tabs = document.querySelectorAll(".tabs-list button");
+        const tabContents = document.querySelectorAll(".tabs-content");
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const target = tab.getAttribute("data-tab");
+
+            tabs.forEach((t) => t.classList.remove("active"));
+            tab.classList.add("active");
+
+            tabContents.forEach((content) => {
+              if (content.id === `${target}-content`) {
+                content.classList.add("active");
+              } else {
+                content.classList.remove("active");
+              }
+            });
+          });
+        });
+      });
+
+      function switchView(view) {
+        const dashboardView = document.getElementById("dashboard-view");
+        const analyticsView = document.getElementById("analytics-view");
+        if (view === "analytics") {
+          dashboardView.classList.add("hidden");
+          analyticsView.classList.remove("hidden");
+          // We need a small delay for charts to render correctly in a newly visible container
+          setTimeout(() => {
+            renderAnalyticsCharts();
+          }, 100);
+        } else {
+          analyticsView.classList.add("hidden");
+          dashboardView.classList.remove("hidden");
+        }
+      }
+
+      function renderDashboard() {
+        const container = document.getElementById("dashboard-content");
+
+        const welcomeBannerHTML = `
+                <div class="relative overflow-hidden rounded-2xl p-8 text-white" style="background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%)">
+                    <div class="relative z-10">
+                        <h1 class="text-3xl font-bold mb-2">Welcome back, Teacher!</h1>
+                        <p class="text-green-100 text-lg">Manage your classroom and track student progress</p>
+                    </div>
+                    <div class="absolute right-8 top-6 text-green-200">
+                        <i class="fas fa-award h-16 w-16 opacity-30"></i>
+                    </div>
+                </div>
+            `;
+
+        const statsHTML = MOCK_DATA.stats
+          .map(
+            (stat) => `
+                <div class="card p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm font-medium">${stat.label}</p>
+                            <p class="text-3xl font-bold text-gray-900 mt-1">${stat.value}</p>
+                            <div class="flex items-center mt-2">
+                                <i class="fas fa-arrow-trend-up h-4 w-4 text-green-500 mr-1"></i>
+                                <span class="text-green-600 text-sm font-medium">${stat.change}</span>
+                            </div>
+                        </div>
+                        <div class="${stat.color} p-3 rounded-full">
+                            <i class="fas ${stat.icon} h-6 w-6 text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+
+        const quickActionsHTML = MOCK_DATA.quickActions
+          .map(
+            (action, index) => `
+                <button class="h-24 flex flex-col items-center justify-center space-y-2 border-2 rounded-lg hover:border-green-500 hover:bg-green-50 transition-all duration-300" 
+                    ${
+                      action.title === "View Analytics"
+                        ? 'data-action="view-analytics"'
+                        : `onclick="alert('${action.title} clicked')"`
+                    }>
+                    <div class="${action.color} p-3 rounded-full">
+                        <i class="fas ${action.icon} h-6 w-6 text-white"></i>
+                    </div>
+                    <span class="text-sm font-medium">${action.title}</span>
+                </button>
+            `
+          )
+          .join("");
+
+        const recentActivityHTML = MOCK_DATA.recentActivity
+          .map((activity) => {
+            let badgeClass = "bg-orange-100 text-orange-700";
+            if (activity.status === "Completed")
+              badgeClass = "bg-green-100 text-green-700";
+            if (activity.status === "In Progress")
+              badgeClass = "bg-blue-100 text-blue-700";
+            return `
+                    <tr class="border-b border-gray-100 hover:bg-gray-50">
+                        <td class="py-3 px-4 text-sm">${activity.student}</td>
+                        <td class="py-3 px-4 text-sm">${activity.activity}</td>
+                        <td class="py-3 px-4"><span class="badge ${badgeClass}">${activity.status}</span></td>
+                        <td class="py-3 px-4 text-sm text-gray-600">${activity.date}</td>
+                    </tr>
+                `;
+          })
+          .join("");
+
+        container.innerHTML = `
+                ${welcomeBannerHTML}
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">${statsHTML}</div>
+                <div class="card"><div class="p-6">
+                    <h3 class="font-bold text-lg mb-2">Quick Actions</h3>
+                    <p class="text-gray-600 text-sm mb-4">Common teaching tools and tasks</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">${quickActionsHTML}</div>
+                </div></div>
+                 <div class="card"><div class="p-6">
+                     <h3 class="font-bold text-lg mb-2 flex items-center"><i class="fas fa-calendar-alt mr-2 text-green-600"></i>Recent Student Activity</h3>
+                     <p class="text-gray-600 text-sm mb-4">Latest actions from your students</p>
+                     <div class="overflow-x-auto"><table class="w-full">
+                         <thead><tr class="border-b"><th class="text-left p-4 font-medium text-gray-600 text-sm">Student</th><th class="text-left p-4 font-medium text-gray-600 text-sm">Activity</th><th class="text-left p-4 font-medium text-gray-600 text-sm">Status</th><th class="text-left p-4 font-medium text-gray-600 text-sm">Date</th></tr></thead>
+                         <tbody>${recentActivityHTML}</tbody>
+                     </table></div>
+                 </div></div>
+            `;
+      }
+
+      function renderAnalytics() {
+        const container = document.getElementById("analytics-content");
+        container.innerHTML = `
+                <!-- Filters -->
+                <div class="card p-6">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <div class="flex items-center space-x-2"><i class="fas fa-filter h-4 w-4 text-gray-600"></i><span class="text-sm font-medium">Filters:</span></div>
+                        <select class="w-40 border border-gray-300 rounded-md p-2 text-sm"><option>Monthly</option><option>Weekly</option></select>
+                        <select class="w-40 border border-gray-300 rounded-md p-2 text-sm"><option>All Classes</option><option>Class 10A</option></select>
+                        <select class="w-40 border border-gray-300 rounded-md p-2 text-sm"><option>All Subjects</option><option>Mathematics</option></select>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs-list grid w-full grid-cols-2 md:grid-cols-4 gap-2 bg-gray-100 p-2 rounded-lg">
+                    <button data-tab="overview" class="active">Class Overview</button>
+                    <button data-tab="students">Student Performance</button>
+                    <button data-tab="curriculum">Curriculum</button>
+                    <button data-tab="insights">Insights</button>
+                </div>
+                
+                <!-- Tab Content: Overview -->
+                <div id="overview-content" class="tabs-content active space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="card p-6"><h3 class="font-bold text-lg">Overall Class Progress</h3><p class="text-sm text-gray-600 mb-4">Monthly trends</p><canvas id="progressChart"></canvas></div>
+                        <div class="card p-6"><h3 class="font-bold text-lg">Subject Distribution</h3><p class="text-sm text-gray-600 mb-4">Enrollment by subject</p><canvas id="subjectChart"></canvas></div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Student Performance -->
+                <div id="students-content" class="tabs-content space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="card p-6"><h3 class="font-bold text-lg">Student Rankings</h3><p class="text-sm text-gray-600 mb-4">Top performers</p><div id="student-rankings-table" class="space-y-3"></div></div>
+                        <div class="card p-6"><h3 class="font-bold text-lg">Learning Pace</h3><p class="text-sm text-gray-600 mb-4">Time vs Topics</p><canvas id="paceChart"></canvas></div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Curriculum -->
+                <div id="curriculum-content" class="tabs-content card p-6"><h3 class="font-bold text-lg">Topic Performance</h3><p class="text-sm text-gray-600 mb-4">Scores by topic</p><div id="topic-performance-table" class="space-y-4"></div></div>
+
+                <!-- Tab Content: Insights -->
+                <div id="insights-content" class="tabs-content card p-6"><h3 class="font-bold text-lg flex items-center"><i class="fas fa-exclamation-triangle text-orange-500 mr-2"></i>Students Needing Attention</h3><p class="text-sm text-gray-600 mb-4">AI-powered recommendations</p><div id="at-risk-table" class="space-y-4"></div></div>
+            `;
+
+        // Populate tables
+        document.getElementById("student-rankings-table").innerHTML =
+          MOCK_DATA.studentRankings
+            .map(
+              (s) => `
+                <div class="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-bold text-sm">${
+                          s.rank
+                        }</div>
+                        <div><p class="font-medium">${
+                          s.name
+                        }</p><p class="text-sm text-gray-600">${s.score}% • ${
+                s.improvement
+              }</p></div>
+                    </div>
+                    <span class="badge ${
+                      s.status === "Excellent"
+                        ? "bg-green-100 text-green-700"
+                        : "bg-yellow-100 text-yellow-700"
+                    }">${s.status}</span>
+                </div>`
+            )
+            .join("");
+
+        document.getElementById("topic-performance-table").innerHTML =
+          MOCK_DATA.topicPerformance
+            .map(
+              (t) => `
+                <div class="p-4 border rounded-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="font-medium">${t.topic}</h4>
+                        <div class="flex items-center space-x-2">
+                           <span class="badge ${
+                             t.difficulty === "Easy"
+                               ? "bg-green-100 text-green-700"
+                               : t.difficulty === "Medium"
+                               ? "bg-yellow-100 text-yellow-700"
+                               : "bg-red-100 text-red-700"
+                           }">${t.difficulty}</span>
+                           <span class="text-sm text-gray-600">${
+                             t.avgScore
+                           }% avg</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar"><div class="progress-bar-fill" style="width: ${
+                      t.completion
+                    }%"></div></div>
+                </div>`
+            )
+            .join("");
+
+        document.getElementById("at-risk-table").innerHTML =
+          MOCK_DATA.atRiskStudents
+            .map(
+              (s) => `
+                <div class="p-4 border rounded-lg">
+                    <div class="flex items-start justify-between mb-3"><h4 class="font-medium">${
+                      s.name
+                    }</h4><i class="fas fa-brain text-purple-500"></i></div>
+                    <div><p class="text-sm font-medium">Concerns: <span class="font-normal text-gray-600">${s.reasons.join(
+                      ", "
+                    )}</span></p></div>
+                    <div><p class="text-sm font-medium">Recommendation: <span class="font-normal text-green-600">${
+                      s.recommendation
+                    }</span></p></div>
+                </div>`
+            )
+            .join("");
+      }
+
+      function renderAnalyticsCharts() {
+        // Chart 1: Progress
+        new Chart(document.getElementById("progressChart"), {
+          type: "line",
+          data: {
+            labels: MOCK_DATA.monthlyProgress.map((d) => d.month),
+            datasets: [
+              {
+                label: "Overall",
+                data: MOCK_DATA.monthlyProgress.map((d) => d.overall),
+                borderColor: "#4CAF50",
+                tension: 0.1,
+                borderWidth: 3,
+              },
+              {
+                label: "Math",
+                data: MOCK_DATA.monthlyProgress.map((d) => d.math),
+                borderColor: "#2196F3",
+                borderWidth: 2,
+                hidden: true,
+              },
+              {
+                label: "Science",
+                data: MOCK_DATA.monthlyProgress.map((d) => d.science),
+                borderColor: "#FF9800",
+                borderWidth: 2,
+                hidden: true,
+              },
+            ],
+          },
+        });
+
+        // Chart 2: Subject Distribution
+        new Chart(document.getElementById("subjectChart"), {
+          type: "pie",
+          data: {
+            labels: MOCK_DATA.subjectDistribution.map((d) => d.subject),
+            datasets: [
+              {
+                data: MOCK_DATA.subjectDistribution.map((d) => d.students),
+                backgroundColor: MOCK_DATA.subjectDistribution.map(
+                  (d) => d.color
+                ),
+              },
+            ],
+          },
+        });
+
+        // Chart 3: Learning Pace
+        new Chart(document.getElementById("paceChart"), {
+          type: "scatter",
+          data: {
+            datasets: [
+              {
+                label: "Student Pace",
+                data: MOCK_DATA.learningPaceData.map((d) => ({
+                  x: d.hoursSpent,
+                  y: d.topicsCompleted,
+                })),
+                backgroundColor: "#4CAF50",
+              },
+            ],
+          },
+          options: {
+            scales: {
+              x: { title: { display: true, text: "Hours Spent" } },
+              y: { title: { display: true, text: "Topics Completed" } },
+            },
+          },
+        });
+      }
+    </script>
+  </body>
+</html>

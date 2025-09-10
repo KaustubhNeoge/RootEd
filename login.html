@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - RootEd</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+    </style>
+  </head>
+
+  <body class="antialiased bg-gray-50">
+    <div class="min-h-screen flex flex-col items-center justify-center p-4">
+      <div class="text-center mb-8">
+        <div
+          class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4"
+        >
+          <i class="fas fa-leaf text-white text-3xl"></i>
+        </div>
+        <h1
+          class="text-3xl md:text-4xl font-bold text-green-600"
+          data-translate="brandName"
+        >
+          RootEd
+        </h1>
+        <p id="auth-subtitle" class="text-green-600" data-translate="tagline">
+          Learn.Play.Grow
+        </p>
+      </div>
+
+      <div
+        class="w-full max-w-4xl bg-white rounded-2xl shadow-lg grid md:grid-cols-2 overflow-hidden"
+      >
+        <div
+          class="hidden md:flex flex-col items-center justify-center p-8 bg-green-50"
+        >
+          <img
+            src="./src/greet.gif"
+            alt="Greeting Mascot"
+            class="max-w-full h-auto rounded-lg"
+          />
+        </div>
+
+        <div class="p-6 md:p-8">
+          <div class="bg-gray-100 rounded-lg flex p-1 mb-6">
+            <button
+              id="login-tab"
+              class="w-1/2 py-2 rounded-md text-center font-semibold bg-white shadow"
+              data-translate="loginTab"
+            >
+              LOGIN
+            </button>
+            <button
+              id="signup-tab"
+              class="w-1/2 py-2 rounded-md text-center font-semibold text-gray-500"
+              data-translate="signupTab"
+            >
+              SIGNUP
+            </button>
+          </div>
+
+          <div id="login-form">
+            <div class="text-center mb-6">
+              <h2
+                class="text-2xl font-bold text-green-600"
+                data-translate="welcomeBack"
+              >
+                WELCOME BACK!
+              </h2>
+              <p class="text-sm text-gray-500" data-translate="continueJourney">
+                CONTINUE YOUR EDUCATION JOURNEY
+              </p>
+            </div>
+            <button
+              class="w-full border border-gray-300 py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-gray-50 mb-6"
+              id="google-login-btn"
+            >
+              <img
+                src="https://www.google.com/favicon.ico"
+                alt="Google icon"
+                class="w-5 h-5"
+              />
+              <span
+                class="font-semibold text-gray-700"
+                data-translate="loginWithGoogle"
+                >Login With Google</span
+              >
+            </button>
+            <div class="flex items-center my-4">
+              <hr class="w-full" />
+              <span
+                class="px-2 text-gray-400 text-sm"
+                data-translate="orDivider"
+                >OR</span
+              >
+              <hr class="w-full" />
+            </div>
+            <form id="login-form-element">
+              <div class="mb-4">
+                <label
+                  for="login-id"
+                  class="text-sm font-medium text-gray-700"
+                  data-translate="userIdLabel"
+                  >USER ID</label
+                ><input
+                  id="login-id"
+                  type="text"
+                  placeholder="ENTER YOUR USER ID"
+                  class="w-full p-3 mt-1 border border-gray-300 rounded-lg"
+                  required
+                  data-translate-placeholder="placeholderUserId"
+                />
+              </div>
+              <div class="mb-4 relative">
+                <label
+                  for="login-password"
+                  class="text-sm font-medium text-gray-700"
+                  data-translate="passwordLabel"
+                  >PASSWORD</label
+                ><input
+                  id="login-password"
+                  type="password"
+                  placeholder="ENTER YOUR PASSWORD"
+                  class="w-full p-3 mt-1 border border-gray-300 rounded-lg"
+                  required
+                  data-translate-placeholder="placeholderPassword"
+                /><button
+                  type="button"
+                  class="absolute right-4 top-10 text-gray-500 toggle-password"
+                  data-target="login-password"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <div class="flex justify-between items-center mb-6 text-sm">
+                <label class="flex items-center gap-2 font-medium text-gray-600"
+                  ><input
+                    type="checkbox"
+                    class="rounded border-gray-400"
+                    id="remember-me"
+                  /><span data-translate="rememberMe">Remember Me</span></label
+                ><a
+                  href="#"
+                  class="font-medium text-green-600 hover:underline"
+                  id="forgot-password"
+                  data-translate="forgotPassword"
+                  >FORGOT PASSWORD</a
+                >
+              </div>
+              <button
+                type="submit"
+                class="w-full bg-green-500 font-bold py-3 rounded-lg text-white hover:bg-green-600 transition"
+                data-translate="loginButton"
+              >
+                LOGIN
+              </button>
+            </form>
+          </div>
+
+          <div id="signup-form" class="hidden">
+            <div class="text-center mb-4">
+              <h2
+                class="text-2xl font-bold text-green-600"
+                data-translate="welcome"
+              >
+                WELCOME!
+              </h2>
+              <p class="text-sm text-gray-500" data-translate="startJourney">
+                START YOUR EDUCATION JOURNEY
+              </p>
+            </div>
+            <div class="bg-gray-100 rounded-lg flex p-1 mb-6">
+              <button
+                id="phone-signup-tab"
+                class="w-1/2 py-2 rounded-md text-center font-semibold bg-white shadow"
+                data-translate="phoneTab"
+              >
+                Phone Number
+              </button>
+              <button
+                id="email-signup-tab"
+                class="w-1/2 py-2 rounded-md text-center font-semibold text-gray-500"
+                data-translate="emailTab"
+              >
+                Email
+              </button>
+            </div>
+            <form id="signup-form-element">
+              <input type="hidden" id="role-input" value="student" />
+              <div class="mb-4">
+                <label
+                  for="signup-name"
+                  class="text-sm font-medium text-gray-700"
+                  data-translate="nameLabel"
+                  >NAME</label
+                ><input
+                  id="signup-name"
+                  name="name"
+                  type="text"
+                  placeholder="ENTER YOUR NAME"
+                  class="w-full p-3 mt-1 border border-gray-300 rounded-lg"
+                  required
+                  data-translate-placeholder="placeholderName"
+                />
+              </div>
+              <div id="phone-input-group" class="mb-4">
+                <label
+                  for="signup-phone"
+                  class="text-sm font-medium text-gray-700"
+                  data-translate="phoneLabel"
+                  >Enter 10 digit Phone Number</label
+                ><input
+                  id="signup-phone"
+                  type="tel"
+                  placeholder="eg. 9876543210"
+                  class="w-full p-3 mt-1 border border-gray-300 rounded-lg"
+                  required
+                  data-translate-placeholder="placeholderPhone"
+                />
+              </div>
+              <div id="email-input-group" class="mb-4 hidden">
+                <label
+                  for="signup-email"
+                  class="text-sm font-medium text-gray-700"
+                  data-translate="emailLabel"
+                  >ENTER EMAIL</label
+                ><input
+                  id="signup-email"
+                  type="email"
+                  placeholder="example@email.com"
+                  class="w-full p-3 mt-1 border border-gray-300 rounded-lg"
+                  data-translate-placeholder="placeholderEmail"
+                />
+              </div>
+
+              <div class="mb-4 signup-fields" data-role="student teacher">
+                <label
+                  for="signup-school"
+                  class="text-sm font-medium text-gray-700"
+                  data-translate="schoolLabel"
+                  >SCHOOL</label
+                ><select
+                  id="signup-school"
+                  class="w-full p-3 mt-1 border border-gray-300 rounded-lg"
+                  required
+                >
+                  <option value="" data-translate="selectSchool">
+                    Select your School/University
+                  </option>
+                  <option value="greenwood">Greenwood High</option>
+                  <option value="riverside">Riverside Academy</option>
+                  <option value="mountain">Mountain View School</option>
+                </select>
+              </div>
+              <div class="mb-4 signup-fields" data-role="student">
+                <label
+                  for="signup-grade"
+                  class="text-sm font-medium text-gray-700"
+                  data-translate="gradeLabel"
+                  >GRADE</label
+                ><select
+                  id="signup-grade"
+                  class="w-full p-3 mt-1 border border-gray-300 rounded-lg"
+                  required
+                >
+                  <option value="" data-translate="selectGrade">
+                    Select your grade
+                  </option>
+                  <option value="6">Grade 6</option>
+                  <option value="7">Grade 7</option>
+                  <option value="8">Grade 8</option>
+                  <option value="9">Grade 9</option>
+                  <option value="10">Grade 10</option>
+                  <option value="11">Grade 11</option>
+                  <option value="12">Grade 12</option>
+                </select>
+              </div>
+              <div class="mb-4 signup-fields" data-role="teacher">
+                <label
+                  for="signup-subjects"
+                  class="text-sm font-medium text-gray-700"
+                  data-translate="subjectsLabel"
+                  >Subjects</label
+                ><input
+                  id="signup-subjects"
+                  type="text"
+                  placeholder="e.g. Science, Maths, IT"
+                  class="w-full p-3 mt-1 border border-gray-300 rounded-lg"
+                  data-translate-placeholder="placeholderSubjects"
+                />
+              </div>
+              <div class="mb-4 relative">
+                <label
+                  for="signup-password"
+                  class="text-sm font-medium text-gray-700"
+                  data-translate="setPasswordLabel"
+                  >SET PASSWORD</label
+                ><input
+                  id="signup-password"
+                  type="password"
+                  placeholder="Password must be of min. 8 characters"
+                  class="w-full p-3 mt-1 border border-gray-300 rounded-lg"
+                  required
+                  minlength="8"
+                  data-translate-placeholder="placeholderSetPassword"
+                /><button
+                  type="button"
+                  class="absolute right-4 top-10 text-gray-500 toggle-password"
+                  data-target="signup-password"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <div class="mb-6 relative">
+                <label
+                  for="confirm-password"
+                  class="text-sm font-medium text-gray-700"
+                  data-translate="confirmPasswordLabel"
+                  >CONFIRM PASSWORD</label
+                ><input
+                  id="confirm-password"
+                  type="password"
+                  placeholder="RE-ENTER YOUR PASSWORD"
+                  class="w-full p-3 mt-1 border border-gray-300 rounded-lg"
+                  required
+                  data-translate-placeholder="placeholderConfirmPassword"
+                /><button
+                  type="button"
+                  class="absolute right-4 top-10 text-gray-500 toggle-password"
+                  data-target="confirm-password"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <button
+                type="submit"
+                class="w-full bg-green-500 font-bold py-3 rounded-lg text-white hover:bg-green-600 transition"
+                data-translate="registerButton"
+              >
+                REGISTER
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-8">
+        <button
+          class="bg-green-600 font-semibold text-white py-2 px-6 rounded-lg mb-4"
+          id="change-language-btn"
+          data-translate="changeLanguage"
+        >
+          Change Language
+        </button>
+        <p class="text-sm text-gray-600" data-translate="rightsReserved">
+          &copy; 2025 RootEd. ALL RIGHTS RESERVED
+        </p>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const translations = {
+          en: {
+            title: "Login - RootEd",
+            brandName: "RootEd",
+            tagline: "Learn.Play.Grow",
+            loginTab: "LOGIN",
+            signupTab: "SIGNUP",
+            welcomeBack: "WELCOME BACK!",
+            continueJourney: "CONTINUE YOUR EDUCATION JOURNEY",
+            loginWithGoogle: "Login With Google",
+            orDivider: "OR",
+            userIdLabel: "USER ID",
+            placeholderUserId: "ENTER YOUR USER ID",
+            passwordLabel: "PASSWORD",
+            placeholderPassword: "ENTER YOUR PASSWORD",
+            rememberMe: "Remember Me",
+            forgotPassword: "FORGOT PASSWORD",
+            loginButton: "LOGIN",
+            welcome: "WELCOME!",
+            startJourney: "START YOUR EDUCATION JOURNEY",
+            nameLabel: "NAME",
+            placeholderName: "ENTER YOUR NAME",
+            emailTab: "Email",
+            phoneTab: "Phone Number",
+            emailLabel: "ENTER EMAIL",
+            placeholderEmail: "example@email.com",
+            phoneLabel: "Enter 10 digit Phone Number",
+            placeholderPhone: "eg. 9876543210",
+            schoolLabel: "SCHOOL",
+            selectSchool: "Select your School/University",
+            gradeLabel: "GRADE",
+            selectGrade: "Select your grade",
+            subjectsLabel: "Subjects",
+            placeholderSubjects: "e.g. Science, Maths, IT",
+            setPasswordLabel: "SET PASSWORD",
+            placeholderSetPassword: "Password must be of min. 8 characters",
+            confirmPasswordLabel: "CONFIRM PASSWORD",
+            placeholderConfirmPassword: "RE-ENTER YOUR PASSWORD",
+            registerButton: "REGISTER",
+            changeLanguage: "Change Language",
+            rightsReserved: "© 2025 RootEd. ALL RIGHTS RESERVED",
+          },
+          hi: {
+            title: "लॉगिन - रूटएड",
+            brandName: "रूटएड",
+            tagline: "सीखें, खेलें, बढ़ें",
+            loginTab: "लॉगिन",
+            signupTab: "साइन अप",
+            welcomeBack: "वापसी पर स्वागत है!",
+            continueJourney: "अपनी शिक्षा यात्रा जारी रखें",
+            loginWithGoogle: "Google के साथ लॉगिन करें",
+            orDivider: "या",
+            userIdLabel: "उपयोगकर्ता आईडी",
+            placeholderUserId: "अपनी उपयोगकर्ता आईडी दर्ज करें",
+            passwordLabel: "पासवर्ड",
+            placeholderPassword: "अपना पासवर्ड दर्ज करें",
+            rememberMe: "मुझे याद रखें",
+            forgotPassword: "पासवर्ड भूल गए",
+            loginButton: "लॉगिन",
+            welcome: "स्वागत है!",
+            startJourney: "अपनी शिक्षा यात्रा शुरू करें",
+            nameLabel: "नाम",
+            placeholderName: "अपना नाम दर्ज करें",
+            emailTab: "ईमेल",
+            phoneTab: "फ़ोन नंबर",
+            emailLabel: "ईमेल दर्ज करें",
+            placeholderEmail: "उदाहरण@email.com",
+            phoneLabel: "10 अंकों का फ़ोन नंबर दर्ज करें",
+            placeholderPhone: "उदा. 9876543210",
+            schoolLabel: "स्कूल",
+            selectSchool: "अपना स्कूल/विश्वविद्यालय चुनें",
+            gradeLabel: "कक्षा",
+            selectGrade: "अपनी कक्षा चुनें",
+            subjectsLabel: "विषय",
+            placeholderSubjects: "उदा. विज्ञान, गणित, आईटी",
+            setPasswordLabel: "पासवर्ड सेट करें",
+            placeholderSetPassword: "पासवर्ड कम से कम 8 अक्षरों का होना चाहिए",
+            confirmPasswordLabel: "पासवर्ड की पुष्टि करें",
+            placeholderConfirmPassword: "अपना पासवर्ड फिर से दर्ज करें",
+            registerButton: "पंजीकरण करें",
+            changeLanguage: "भाषा बदलें",
+            rightsReserved: "© 2025 रूटएड। सर्वाधिकार सुरक्षित",
+          },
+          or: {
+            title: "ଲଗଇନ୍ - ରୁଟେଡ୍",
+            brandName: "ରୁଟେଡ୍",
+            tagline: "ଶିଖନ୍ତୁ.ଖେଳନ୍ତୁ.ବଢନ୍ତୁ",
+            loginTab: "ଲଗଇନ୍",
+            signupTab: "ସାଇନ୍ ଅପ୍",
+            welcomeBack: "ପୁଣି ସ୍ଵାଗତ!",
+            continueJourney: "ଆପଣଙ୍କ ଶିକ୍ଷା ଯାତ୍ରା ଜାରି ରଖନ୍ତୁ",
+            loginWithGoogle: "Google ସହିତ ଲଗଇନ୍ କରନ୍ତୁ",
+            orDivider: "କିମ୍ବା",
+            userIdLabel: "ୟୁଜର୍ ଆଇଡି",
+            placeholderUserId: "ଆପଣଙ୍କ ୟୁଜର୍ ଆଇଡି ଦିଅନ୍ତୁ",
+            passwordLabel: "ପାସୱାର୍ଡ",
+            placeholderPassword: "ଆପଣଙ୍କ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ",
+            rememberMe: "ମନେ ରଖନ୍ତୁ",
+            forgotPassword: "ପାସୱାର୍ଡ ଭୁଲିଗଲେ",
+            loginButton: "ଲଗଇନ୍",
+            welcome: "ସ୍ଵାଗତ!",
+            startJourney: "ଆପଣଙ୍କ ଶିକ୍ଷା ଯାତ୍ରା ଆରମ୍ଭ କରନ୍ତୁ",
+            nameLabel: "ନାମ",
+            placeholderName: "ଆପଣଙ୍କ ନାମ ଦିଅନ୍ତୁ",
+            emailTab: "ଇମେଲ୍",
+            phoneTab: "ଫୋନ୍ ନମ୍ବର",
+            emailLabel: "ଇମେଲ୍ ଦିଅନ୍ତୁ",
+            placeholderEmail: "example@email.com",
+            phoneLabel: "୧୦-ଅଙ୍କ ବିଶିଷ୍ଟ ଫୋନ୍ ନମ୍ବର ଦିଅନ୍ତୁ",
+            placeholderPhone: "ଉଦା. ୯୮୭୬୫୪୩୨୧୦",
+            schoolLabel: "ସ୍କୁଲ୍",
+            selectSchool: "ଆପଣଙ୍କ ସ୍କୁଲ/ବିଶ୍ୱବିଦ୍ୟାଳୟ ବାଛନ୍ତୁ",
+            gradeLabel: "ଶ୍ରେଣୀ",
+            selectGrade: "ଆପଣଙ୍କ ଶ୍ରେଣୀ ବାଛନ୍ତୁ",
+            subjectsLabel: "ବିଷୟ",
+            placeholderSubjects: "ଉଦା. ବିଜ୍ଞାନ, ଗଣିତ, ଆଇଟି",
+            setPasswordLabel: "ପାସୱାର୍ଡ ସେଟ୍ କରନ୍ତୁ",
+            placeholderSetPassword:
+              "ପାସୱାର୍ଡ ଅତିକମରେ ୮ଟି ଅକ୍ଷର ହେବା ଆବଶ୍ୟକ",
+            confirmPasswordLabel: "ପାସୱାର୍ଡ ନିଶ୍ଚିତ କରନ୍ତୁ",
+            placeholderConfirmPassword: "ପୁନର୍ବାର ପାସୱାର୍ଡ ଦିଅନ୍ତୁ",
+            registerButton: "ପଞ୍ଜିକରଣ କରନ୍ତୁ",
+            changeLanguage: "ଭାଷା ବଦଳାନ୍ତୁ",
+            rightsReserved: "© ୨୦୨୫ ରୁଟେଡ୍। ସର୍ବସ୍ଵତ୍ତ୍ଵ ସଂରକ୍ଷିତ",
+          },
+        };
+
+        const languages = ["en", "hi", "or"];
+        let currentLanguage = localStorage.getItem("language") || "en";
+
+        // --- DOM Elements ---
+        const loginTab = document.getElementById("login-tab");
+        const signupTab = document.getElementById("signup-tab");
+        const loginForm = document.getElementById("login-form");
+        const signupForm = document.getElementById("signup-form");
+        const emailSignupTab = document.getElementById("email-signup-tab");
+        const phoneSignupTab = document.getElementById("phone-signup-tab");
+        const emailInputGroup = document.getElementById("email-input-group");
+        const phoneInputGroup = document.getElementById("phone-input-group");
+
+        // --- Language Functions ---
+        function updateLanguage(lang) {
+          if (!languages.includes(lang)) lang = "en";
+          currentLanguage = lang;
+          localStorage.setItem("language", lang);
+
+          const translation = translations[lang];
+          document.querySelectorAll("[data-translate]").forEach((el) => {
+            const key = el.getAttribute("data-translate");
+            if (translation[key]) el.textContent = translation[key];
+          });
+          document
+            .querySelectorAll("[data-translate-placeholder]")
+            .forEach((el) => {
+              const key = el.getAttribute("data-translate-placeholder");
+              if (translation[key]) el.placeholder = translation[key];
+            });
+          document.title = translation.title;
+        }
+
+        function toggleLanguage() {
+          const currentIndex = languages.indexOf(currentLanguage);
+          const nextIndex = (currentIndex + 1) % languages.length;
+          updateLanguage(languages[nextIndex]);
+        }
+
+        // --- Tab Switching ---
+        function switchTabs(
+          activeTab,
+          inactiveTab,
+          activeContent,
+          inactiveContent
+        ) {
+          activeTab.classList.add("bg-white", "shadow");
+          activeTab.classList.remove("text-gray-500");
+          inactiveTab.classList.remove("bg-white", "shadow");
+          inactiveTab.classList.add("text-gray-500");
+          activeContent.classList.remove("hidden");
+          inactiveContent.classList.add("hidden");
+        }
+
+        // --- Role-based Form Updates ---
+        function updateSignupFormForRole(role) {
+          document.querySelectorAll(".signup-fields").forEach((field) => {
+            const supportedRoles = field.getAttribute("data-role").split(" ");
+            field.style.display = supportedRoles.includes(role)
+              ? "block"
+              : "none";
+          });
+        }
+
+        // --- Event Handlers ---
+        function handlePasswordToggle(button) {
+          const targetInput = document.getElementById(button.dataset.target);
+          const icon = button.querySelector("i");
+          if (targetInput.type === "password") {
+            targetInput.type = "text";
+            icon.classList.replace("fa-eye", "fa-eye-slash");
+          } else {
+            targetInput.type = "password";
+            icon.classList.replace("fa-eye-slash", "fa-eye");
+          }
+        }
+
+        // --- UPDATED: Universal authentication submit handler ---
+        function handleAuthSubmit(e) {
+          e.preventDefault(); // Stop the form from reloading the page
+
+          // --- LOGIN LOGIC ---
+          if (e.target.id === "login-form-element") {
+            const userId = document.getElementById("login-id").value;
+            const password = document.getElementById("login-password").value;
+
+            if (userId === "admin@gmail.com" && password === "admin") {
+              window.location.href = "admin-dashboard.html";
+            } else if (userId === "alpha@gmail.com" && password === "alpha") {
+              window.location.href = "dashboard.html";
+            } 
+            else if(userId === "teacher@gmail.com" && password === "teacher"){
+              window.location.href = "teacher_dashboard.html";
+            }
+            
+            else {
+              alert("Invalid credentials!");
+            }
+            return; // End execution for login form
+          }
+
+          // --- SIGNUP LOGIC ---
+          if (e.target.id === "signup-form-element") {
+            const password = document.getElementById("signup-password").value;
+            const confirmPassword =
+              document.getElementById("confirm-password").value;
+            if (password !== confirmPassword) {
+              alert("Passwords do not match!");
+              return; // Stop the function if passwords don't match
+            }
+
+            // Redirect to the correct dashboard based on the user's role
+            const selectedRole =
+              localStorage.getItem("selectedRole") || "student";
+            if (selectedRole === "teacher") {
+              window.location.href = "teacher_dashboard.html";
+            } else {
+              window.location.href = "dashboard.html";
+            }
+          }
+        }
+
+        // --- Initialization ---
+        document
+          .getElementById("change-language-btn")
+          .addEventListener("click", toggleLanguage);
+        loginTab.addEventListener("click", () =>
+          switchTabs(loginTab, signupTab, loginForm, signupForm)
+        );
+        signupTab.addEventListener("click", () =>
+          switchTabs(signupTab, loginTab, signupForm, loginForm)
+        );
+        phoneSignupTab.addEventListener("click", () =>
+          switchTabs(
+            phoneSignupTab,
+            emailSignupTab,
+            phoneInputGroup,
+            emailInputGroup
+          )
+        );
+        emailSignupTab.addEventListener("click", () =>
+          switchTabs(
+            emailSignupTab,
+            phoneSignupTab,
+            emailInputGroup,
+            phoneInputGroup
+          )
+        );
+
+        document.querySelectorAll(".toggle-password").forEach((button) => {
+          button.addEventListener("click", () => handlePasswordToggle(button));
+        });
+
+        // Connect forms to the new handler
+        document
+          .getElementById("signup-form-element")
+          .addEventListener("submit", handleAuthSubmit);
+        document
+          .getElementById("login-form-element")
+          .addEventListener("submit", handleAuthSubmit);
+
+        const selectedRole = localStorage.getItem("selectedRole") || "student";
+        document.getElementById("role-input").value = selectedRole;
+        updateSignupFormForRole(selectedRole);
+        updateLanguage(currentLanguage);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RootED Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      :root {
+        --background: #f1f8e9;
+        --foreground: #333;
+        --card: #ffffff;
+        --primary: #4caf50;
+        --primary-foreground: #ffffff;
+        --secondary: #e8f5e 8;
+        --secondary-foreground: #2e7d32;
+        --border: rgba(46, 125, 50, 0.2);
+        --radius: 0.75rem;
+        --muted-foreground: #666;
+        --font-sans: "Poppins", sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background-color: var(--background);
+        font-family: var(--font-sans);
+        color: var(--foreground);
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 1.5rem;
+      }
+      .card {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .btn {
+        cursor: pointer;
+        border: none;
+        border-radius: 8px;
+        padding: 0.65rem 1.25rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+      .btn-primary {
+        color: var(--primary-foreground);
+        background: linear-gradient(135deg, #4caf50, #2e7d32);
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+      }
+      .btn-secondary {
+        color: var(--secondary-foreground);
+        background: var(--secondary);
+        border: 1px solid var(--border);
+      }
+      .btn-secondary:hover {
+        background-color: #d7edd8;
+      }
+      .btn-sm {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+      }
+      .btn-danger {
+        background-color: #ffebee;
+        color: #c62828;
+      }
+      .btn-success {
+        background-color: #e8f5e9;
+        color: #2e7d32;
+      }
+
+      label {
+        display: block;
+        color: var(--muted-foreground);
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+      select,
+      input[type="text"],
+      input[type="number"] {
+        width: 100%;
+        padding: 0.5rem;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background-color: #f8fafc;
+      }
+
+      .tabs .tab-buttons {
+        display: flex;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 1rem;
+      }
+      .tabs .tab-buttons button {
+        padding: 0.5rem 1rem;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--muted-foreground);
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tabs .tab-buttons button.active {
+        color: #2e7d32;
+        border-bottom-color: var(--primary);
+      }
+      .tabs .tab-content {
+        display: none;
+      }
+      .tabs .tab-content.active {
+        display: block;
+        animation: fadeIn 0.5s;
+      }
+
+      .accordion-item {
+        border-bottom: 1px solid var(--border);
+      }
+      .accordion-item:last-child {
+        border-bottom: none;
+      }
+      .accordion-item-header {
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0.5rem;
+        font-weight: 500;
+      }
+      .accordion-item-header i.toggle-icon {
+        transition: transform 0.3s ease;
+      }
+      .accordion-item-header.active i.toggle-icon {
+        transform: rotate(180deg);
+      }
+      .accordion-item-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        padding: 0 0.5rem;
+      }
+      .accordion-item-content-inner {
+        padding-bottom: 1rem;
+      }
+
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 44px;
+        height: 24px;
+      }
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.4s;
+        border-radius: 34px;
+      }
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+      input:checked + .slider {
+        background-color: var(--primary);
+      }
+      input:checked + .slider:before {
+        transform: translateX(20px);
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.2rem 0.6rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+      .badge-green {
+        background: #e8f5e8;
+        color: #2e7d32;
+      }
+      .badge-orange {
+        background: #fff3e0;
+        color: #f57c00;
+      }
+      .badge-blue {
+        background: #e3f2fd;
+        color: #1976d2;
+      }
+      .badge-red {
+        background: #ffebee;
+        color: #c62828;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header
+      style="
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 1.5rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      "
+    >
+      <div
+        style="
+          max-width: 1400px;
+          margin: 0 auto;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <div style="display: flex; align-items: center; gap: 0.75rem">
+          <i
+            class="fas fa-shield-halved"
+            style="font-size: 2rem; color: #2e7d32"
+          ></i>
+          <span style="font-size: 1.5rem; font-weight: 600; color: #2e7d32"
+            >RootEd Admin</span
+          >
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem">
+          <span style="color: #666" data-translate="welcome"
+            >Welcome, Admin!</span
+          >
+          <button
+            id="change-language-btn"
+            class="btn btn-secondary"
+            style="padding: 0.5rem 1rem"
+            data-translate="changeLanguage"
+          >
+            Change Language
+          </button>
+          <button
+            class="btn btn-secondary"
+            style="padding: 0.5rem 1rem"
+            data-translate="logout"
+            onclick="window.location.href = './login.html'"
+          >
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div style="margin-bottom: 2rem">
+        <h1
+          style="
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+            font-weight: 600;
+          "
+          data-translate="mainHeading"
+        >
+          RootED STEM Admin Dashboard
+        </h1>
+        <p style="color: #666; font-size: 1rem" data-translate="subHeading">
+          Manage Grade 6 NCERT Math & Science content, users, security, and
+          platform settings.
+        </p>
+      </div>
+
+      <!-- Key Metrics -->
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 1.5rem;
+          margin-bottom: 1.5rem;
+        "
+      >
+        <div class="card" style="padding: 1rem">
+          <div style="display: flex; align-items: center; gap: 1rem">
+            <i class="fas fa-users fa-2x" style="color: var(--primary)"></i>
+            <div>
+              <h3 style="margin: 0; font-size: 1.5rem">1,291</h3>
+              <p
+                style="
+                  color: var(--muted-foreground);
+                  font-size: 0.9rem;
+                  margin: 0;
+                "
+                data-translate="totalUsers"
+              >
+                Total Users
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="padding: 1rem">
+          <div style="display: flex; align-items: center; gap: 1rem">
+            <i class="fas fa-book fa-2x" style="color: var(--primary)"></i>
+            <div>
+              <h3 style="margin: 0; font-size: 1.5rem">24</h3>
+              <p
+                style="
+                  color: var(--muted-foreground);
+                  font-size: 0.9rem;
+                  margin: 0;
+                "
+                data-translate="activeCourses"
+              >
+                Active Courses
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="padding: 1rem">
+          <div style="display: flex; align-items: center; gap: 1rem">
+            <i class="fas fa-bell fa-2x" style="color: var(--primary)"></i>
+            <div>
+              <h3 style="margin: 0; font-size: 1.5rem">7</h3>
+              <p
+                style="
+                  color: var(--muted-foreground);
+                  font-size: 0.9rem;
+                  margin: 0;
+                "
+                data-translate="pendingApprovals"
+              >
+                Pending Approvals
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          display: grid;
+          grid-template-columns: 2fr 1fr;
+          gap: 1.5rem;
+          margin-bottom: 1.5rem;
+        "
+      >
+        <div style="display: flex; flex-direction: column; gap: 1.5rem">
+          <!-- Content Management -->
+          <div class="card tabs">
+            <h2
+              style="
+                font-size: 1.5rem;
+                font-weight: 600;
+                color: #2e7d32;
+                margin-bottom: 1rem;
+              "
+              data-translate="contentManagement"
+            >
+              Content Management
+            </h2>
+            <div class="tab-buttons">
+              <button
+                class="active"
+                data-tab="maths"
+                data-translate="mathematics"
+              >
+                Mathematics
+              </button>
+              <button data-tab="science" data-translate="science">
+                Science
+              </button>
+            </div>
+            <div id="maths" class="tab-content active">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 1rem;
+                "
+              >
+                <h3
+                  style="margin: 0; color: #333; font-size: 1.1rem"
+                  data-translate="mathChapters"
+                >
+                  Mathematics Chapters (12)
+                </h3>
+                <div>
+                  <span
+                    class="badge badge-green"
+                    data-translate="publishedCount"
+                    >8 Published</span
+                  >
+                  <span class="badge badge-orange" data-translate="draftCount"
+                    >2 Draft</span
+                  >
+                </div>
+              </div>
+              <div class="table-wrapper">
+                <table>
+                  <tbody>
+                    <tr>
+                      <td data-translate="chapter1">Knowing Our Numbers</td>
+                      <td>
+                        <span
+                          class="badge badge-green"
+                          data-translate="published"
+                          >Published</span
+                        >
+                      </td>
+                      <td>
+                        <button
+                          class="btn-secondary btn-sm"
+                          data-translate="edit"
+                        >
+                          Edit
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td data-translate="chapter2">Whole Numbers</td>
+                      <td>
+                        <span
+                          class="badge badge-green"
+                          data-translate="published"
+                          >Published</span
+                        >
+                      </td>
+                      <td>
+                        <button
+                          class="btn-secondary btn-sm"
+                          data-translate="edit"
+                        >
+                          Edit
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <button class="btn btn-primary" style="margin-top: 1rem">
+                <i class="fas fa-plus"></i
+                ><span data-translate="addLesson"> Add New Lesson</span>
+              </button>
+            </div>
+            <div id="science" class="tab-content">
+              <p data-translate="scienceContentPlaceholder">
+                Science content management goes here.
+              </p>
+            </div>
+          </div>
+
+          <!-- Security & Verification -->
+          <div class="card">
+            <h2
+              style="
+                font-size: 1.5rem;
+                font-weight: 600;
+                color: #2e7d32;
+                margin-bottom: 1rem;
+              "
+              data-translate="securityVerification"
+            >
+              Security & Verification
+            </h2>
+            <div class="accordion">
+              <div class="accordion-item">
+                <div class="accordion-item-header">
+                  <span data-translate="pendingApprovalsHeader"
+                    >Pending Approvals (3)</span
+                  ><i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="accordion-item-content">
+                  <div class="accordion-item-content-inner">
+                    <div
+                      style="
+                        border: 1px solid var(--border);
+                        padding: 1rem;
+                        border-radius: 8px;
+                        margin-bottom: 1rem;
+                      "
+                    >
+                      <p
+                        style="font-weight: 600"
+                        data-translate="pendingItem1Title"
+                      >
+                        Fraction Practice Worksheets
+                        <span class="badge badge-green" style="float: right"
+                          >PDF</span
+                        >
+                      </p>
+                      <p
+                        style="
+                          font-size: 0.9rem;
+                          color: var(--muted-foreground);
+                        "
+                        data-translate="pendingItem1Desc"
+                      >
+                        Teacher: Priya Sharma | Class: 6-A
+                      </p>
+                      <div style="margin-top: 1rem; display: flex; gap: 0.5rem">
+                        <button
+                          class="btn-secondary btn-sm"
+                          data-translate="review"
+                        >
+                          Review</button
+                        ><button
+                          class="btn-success btn-sm"
+                          data-translate="approve"
+                        >
+                          Approve</button
+                        ><button
+                          class="btn-danger btn-sm"
+                          data-translate="reject"
+                        >
+                          Reject
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1.5rem">
+          <!-- User Management -->
+          <div class="card">
+            <h2
+              style="
+                font-size: 1.5rem;
+                font-weight: 600;
+                color: #2e7d32;
+                margin: 0 0 1rem 0;
+              "
+              data-translate="userManagement"
+            >
+              User Management
+            </h2>
+            <form style="display: flex; flex-direction: column; gap: 1rem">
+              <div>
+                <label for="user-role" data-translate="selectUserRole"
+                  >Select User Role</label
+                ><select id="user-role">
+                  <option data-translate="student">Student</option>
+                  <option data-translate="teacher">Teacher</option>
+                  <option data-translate="admin">Admin</option>
+                </select>
+              </div>
+              <div>
+                <label for="permissions" data-translate="assignPermissions"
+                  >Assign Permissions</label
+                ><select id="permissions">
+                  <option data-translate="readWrite">Read & Write</option>
+                  <option data-translate="readOnly">Read Only</option>
+                </select>
+              </div>
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-translate="updateRole"
+              >
+                Update Role
+              </button>
+            </form>
+          </div>
+
+          <!-- AI Quiz Config -->
+          <div class="card">
+            <h2
+              style="
+                font-size: 1.5rem;
+                font-weight: 600;
+                color: #2e7d32;
+                margin: 0 0 1rem 0;
+              "
+              data-translate="aiQuizConfig"
+            >
+              AI Quiz Configurations
+            </h2>
+            <form style="display: flex; flex-direction: column; gap: 1.5rem">
+              <div>
+                <label for="difficulty" data-translate="quizDifficulty"
+                  >Quiz Difficulty: Medium</label
+                ><input
+                  type="range"
+                  id="difficulty"
+                  min="1"
+                  max="3"
+                  value="2"
+                />
+              </div>
+              <div>
+                <label for="num-questions" data-translate="numQuestions"
+                  >Number of Questions: 10</label
+                ><input
+                  type="range"
+                  id="num-questions"
+                  min="5"
+                  max="20"
+                  value="10"
+                />
+              </div>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-translate="saveQuizSettings"
+              >
+                Save Quiz Settings
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem">
+        <!-- Gamification -->
+        <div class="card">
+          <h2
+            style="
+              font-size: 1.5rem;
+              font-weight: 600;
+              color: #2e7d32;
+              margin: 0 0 1rem 0;
+            "
+            data-translate="gamification"
+          >
+            Gamification Frameworks
+          </h2>
+          <form style="display: flex; flex-direction: column; gap: 1rem">
+            <div>
+              <label for="points" data-translate="pointsPerTask"
+                >Points per Task</label
+              ><input type="number" id="points" value="100" />
+            </div>
+            <div>
+              <label for="badge-threshold" data-translate="badgeThreshold"
+                >Badge Threshold</label
+              ><input type="number" id="badge-threshold" value="500" />
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <label
+                for="leaderboard"
+                style="margin: 0"
+                data-translate="leaderboardVisibility"
+                >Leaderboard Visibility</label
+              >
+              <label class="switch"
+                ><input type="checkbox" id="leaderboard" checked /><span
+                  class="slider"
+                ></span
+              ></label>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-translate="applyChanges"
+            >
+              Apply Changes
+            </button>
+          </form>
+        </div>
+        <!-- Platform Monitoring -->
+        <div class="card">
+          <h2
+            style="
+              font-size: 1.5rem;
+              font-weight: 600;
+              color: #2e7d32;
+              margin: 0 0 1rem 0;
+            "
+            data-translate="platformMonitoring"
+          >
+            Platform Monitoring
+          </h2>
+          <canvas
+            id="platform-chart"
+            style="width: 100%; max-height: 200px"
+          ></canvas>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // --- TRANSLATION LOGIC ---
+        const translations = {
+          en: {
+            welcome: "Welcome, Admin!",
+            logout: "Logout",
+            changeLanguage: "Change Language",
+            mainHeading: "RootED STEM Admin Dashboard",
+            subHeading:
+              "Manage Grade 6 NCERT Math & Science content, users, security, and platform settings.",
+            totalUsers: "Total Users",
+            activeCourses: "Active Courses",
+            pendingApprovals: "Pending Approvals",
+            contentManagement: "Content Management",
+            mathematics: "Mathematics",
+            science: "Science",
+            mathChapters: "Mathematics Chapters (12)",
+            publishedCount: "8 Published",
+            draftCount: "2 Draft",
+            chapter1: "Knowing Our Numbers",
+            chapter2: "Whole Numbers",
+            published: "Published",
+            edit: "Edit",
+            addLesson: "Add New Lesson",
+            scienceContentPlaceholder: "Science content management goes here.",
+            securityVerification: "Security & Verification",
+            pendingApprovalsHeader: "Pending Approvals (3)",
+            pendingItem1Title: "Fraction Practice Worksheets",
+            pendingItem1Desc: "Teacher: Priya Sharma | Class: 6-A",
+            review: "Review",
+            approve: "Approve",
+            reject: "Reject",
+            userManagement: "User Management",
+            selectUserRole: "Select User Role",
+            student: "Student",
+            teacher: "Teacher",
+            admin: "Admin",
+            assignPermissions: "Assign Permissions",
+            readWrite: "Read & Write",
+            readOnly: "Read Only",
+            updateRole: "Update Role",
+            aiQuizConfig: "AI Quiz Configurations",
+            quizDifficulty: "Quiz Difficulty: Medium",
+            numQuestions: "Number of Questions: 10",
+            saveQuizSettings: "Save Quiz Settings",
+            gamification: "Gamification Frameworks",
+            pointsPerTask: "Points per Task",
+            badgeThreshold: "Badge Threshold",
+            leaderboardVisibility: "Leaderboard Visibility",
+            applyChanges: "Apply Changes",
+            platformMonitoring: "Platform Monitoring",
+          },
+          hi: {
+            welcome: "नमस्ते, एडमिन!",
+            logout: "लॉग आउट",
+            changeLanguage: "भाषा बदलें",
+            mainHeading: "रूटएड STEM एडमिन डैशबोर्ड",
+            subHeading:
+              "कक्षा 6 NCERT गणित और विज्ञान सामग्री, उपयोगकर्ता, सुरक्षा, और प्लेटफ़ॉर्म सेटिंग्स प्रबंधित करें।",
+            totalUsers: "कुल उपयोगकर्ता",
+            activeCourses: "सक्रिय कोर्स",
+            pendingApprovals: "लंबित स्वीकृतियाँ",
+            contentManagement: "सामग्री प्रबंधन",
+            mathematics: "गणित",
+            science: "विज्ञान",
+            mathChapters: "गणित अध्याय (12)",
+            publishedCount: "8 प्रकाशित",
+            draftCount: "2 ड्राफ़्ट",
+            chapter1: "हमारी संख्या जानना",
+            chapter2: "पूर्ण संख्याएं",
+            published: "प्रकाशित",
+            edit: "संपादित करें",
+            addLesson: "नया पाठ जोड़ें",
+            scienceContentPlaceholder: "विज्ञान सामग्री प्रबंधन यहाँ आता है।",
+            securityVerification: "सुरक्षा और सत्यापन",
+            pendingApprovalsHeader: "लंबित स्वीकृतियाँ (3)",
+            pendingItem1Title: "भिन्न अभ्यास कार्यपत्रक",
+            pendingItem1Desc: "शिक्षक: प्रिया शर्मा | कक्षा: 6-A",
+            review: "समीक्षा",
+            approve: "स्वीकृत करें",
+            reject: "अस्वीकार करें",
+            userManagement: "उपयोगकर्ता प्रबंधन",
+            selectUserRole: "उपयोगकर्ता भूमिका चुनें",
+            student: "छात्र",
+            teacher: "शिक्षक",
+            admin: "एडमिन",
+            assignPermissions: "अनुमतियाँ सौंपें",
+            readWrite: "पढ़ें और लिखें",
+            readOnly: "केवल पढ़ें",
+            updateRole: "भूमिका अपडेट करें",
+            aiQuizConfig: "एआई प्रश्नोत्तरी कॉन्फ़िगरेशन",
+            quizDifficulty: "प्रश्नोत्तरी कठिनाई: मध्यम",
+            numQuestions: "प्रश्नों की संख्या: 10",
+            saveQuizSettings: "प्रश्नोत्तरी सेटिंग्स सहेजें",
+            gamification: "गेमिफिकेशन फ्रेमवर्क",
+            pointsPerTask: "प्रति कार्य अंक",
+            badgeThreshold: "बैज थ्रेसहोल्ड",
+            leaderboardVisibility: "लीडरबोर्ड दृश्यता",
+            applyChanges: "परिवर्तन लागू करें",
+            platformMonitoring: "प्लेटफार्म की निगरानी",
+          },
+          or: {
+            welcome: "ସ୍ଵାଗତ, ଆଡମିନ୍!",
+            logout: "ଲଗ୍ ଆଉଟ୍",
+            changeLanguage: "ଭାଷା ବଦଳାନ୍ତୁ",
+            mainHeading: "ରୁଟେଡ୍ STEM ଆଡମିନ୍ ଡ୍ୟାଶବୋର୍ଡ",
+            subHeading:
+              "ଶ୍ରେଣୀ 6 NCERT ଗଣିତ ଏବଂ ବିଜ୍ଞାନ ବିଷୟବସ୍ତୁ, ବ୍ୟବହାରକାରୀ, ସୁରକ୍ଷା, ଏବଂ ପ୍ଲାଟଫର୍ମ ସେଟିଂସମୂହ ପରିଚାଳନା କରନ୍ତୁ।",
+            totalUsers: "ମୋଟ ବ୍ୟବହାରକାରୀ",
+            activeCourses: "ସକ୍ରିୟ ପାଠ୍ୟକ୍ରମ",
+            pendingApprovals: "ଅନୁମୋଦନ ବାକି ଅଛି",
+            contentManagement: "ବିଷୟବସ୍ତୁ ପରିଚାଳନା",
+            mathematics: "ଗଣିତ",
+            science: "ବିଜ୍ଞାନ",
+            mathChapters: "ଗଣିତ ଅଧ୍ୟାୟ (12)",
+            publishedCount: "8 ପ୍ରକାଶିତ",
+            draftCount: "2 ଡ୍ରାଫ୍ଟ",
+            chapter1: "ଆମ ସଂଖ୍ୟା ଜାଣିବା",
+            chapter2: "ପୂର୍ଣ୍ଣ ସଂଖ୍ୟା",
+            published: "ପ୍ରକାଶିତ",
+            edit: "ସମ୍ପାଦନା କରନ୍ତୁ",
+            addLesson: "ନୂଆ ପାଠ ଯୋଡନ୍ତୁ",
+            scienceContentPlaceholder: "ବିଜ୍ଞାନ ବିଷୟବସ୍ତୁ ପରିଚାଳନା ଏଠାରେ ଆସିବ।",
+            securityVerification: "ସୁରକ୍ଷା ଏବଂ ଯାଞ୍ଚ",
+            pendingApprovalsHeader: "ଅନୁମୋଦନ ବାକି ଅଛି (3)",
+            pendingItem1Title: "ଭଗ୍ନାଂଶ ଅଭ୍ୟାସ କାର୍ଯ୍ୟପତ୍ର",
+            pendingItem1Desc: "ଶିକ୍ଷକ: ପ୍ରିୟା ଶର୍ମା | ଶ୍ରେଣୀ: 6-A",
+            review: "ସମୀକ୍ଷା",
+            approve: "ଅନୁମୋଦନ",
+            reject: "ପ୍ରତ୍ୟାଖ୍ୟାନ",
+            userManagement: "ବ୍ୟବହାରକାରୀ ପରିଚାଳନା",
+            selectUserRole: "ବ୍ୟବହାରକାରୀ ଭୂମିକା ବାଛନ୍ତୁ",
+            student: "ଛାତ୍ର",
+            teacher: "ଶିକ୍ଷକ",
+            admin: "ଆଡମିନ୍",
+            assignPermissions: "ଅନୁମତି ଦିଅନ୍ତୁ",
+            readWrite: "ପଢ଼ନ୍ତୁ ଏବଂ ଲେଖନ୍ତୁ",
+            readOnly: "କେବଳ ପଢ଼ନ୍ତୁ",
+            updateRole: "ଭୂମିକା ଅପଡେଟ୍ କରନ୍ତୁ",
+            aiQuizConfig: "AI କୁଇଜ୍ କନଫିଗରେସନ୍",
+            quizDifficulty: "କୁଇଜ୍ କଠିନତା: ମଧ୍ୟମ",
+            numQuestions: "ପ୍ରଶ୍ନ ସଂଖ୍ୟା: 10",
+            saveQuizSettings: "କୁଇଜ୍ ସେଟିଂସ ସେଭ୍ କରନ୍ତୁ",
+            gamification: "ଗେମିଫିକେସନ୍ ଫ୍ରେମୱାର୍କ",
+            pointsPerTask: "ପ୍ରତି କାର୍ଯ୍ୟ ପାଇଁ ପଏଣ୍ଟ",
+            badgeThreshold: "ବ୍ୟାଜ୍ ଥ୍ରେସହୋଲ୍ଡ",
+            leaderboardVisibility: "ଲିଡରବୋର୍ଡ ଦୃଶ୍ୟମାନତା",
+            applyChanges: "ପରିବର୍ତ୍ତନଗୁଡିକ ପ୍ରୟୋଗ କରନ୍ତୁ",
+            platformMonitoring: "ପ୍ଲାଟଫର୍ମ ମନିଟରିଂ",
+          },
+        };
+
+        const languages = ["en", "hi", "or"];
+        let currentLanguage = localStorage.getItem("adminLanguage") || "en";
+
+        function updateLanguage(lang) {
+          if (!languages.includes(lang)) lang = "en";
+          const translation = translations[lang];
+          document.querySelectorAll("[data-translate]").forEach((el) => {
+            const key = el.getAttribute("data-translate");
+            if (translation[key]) {
+              el.textContent = translation[key];
+            }
+          });
+          document.documentElement.lang = lang;
+          currentLanguage = lang;
+          localStorage.setItem("adminLanguage", lang);
+        }
+
+        function toggleLanguage() {
+          const currentIndex = languages.indexOf(currentLanguage);
+          const nextIndex = (currentIndex + 1) % languages.length;
+          updateLanguage(languages[nextIndex]);
+        }
+
+        document
+          .getElementById("change-language-btn")
+          .addEventListener("click", toggleLanguage);
+        updateLanguage(currentLanguage);
+
+        // --- UI LOGIC ---
+        const tabContainer = document.querySelector(".tabs");
+        if (tabContainer) {
+          const tabButtons = tabContainer.querySelectorAll(
+            ".tab-buttons button"
+          );
+          const tabContents = tabContainer.querySelectorAll(".tab-content");
+          tabButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+              tabButtons.forEach((btn) => btn.classList.remove("active"));
+              button.classList.add("active");
+              tabContents.forEach((content) => {
+                content.classList.remove("active");
+                if (content.id === button.dataset.tab)
+                  content.classList.add("active");
+              });
+            });
+          });
+        }
+
+        const accordionHeaders = document.querySelectorAll(
+          ".accordion-item-header"
+        );
+        accordionHeaders.forEach((header) => {
+          header.addEventListener("click", () => {
+            const content = header.nextElementSibling;
+            header.classList.toggle("active");
+            if (content.style.maxHeight) {
+              content.style.maxHeight = null;
+            } else {
+              content.style.maxHeight = content.scrollHeight + "px";
+            }
+          });
+        });
+
+        const ctx = document.getElementById("platform-chart").getContext("2d");
+        new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+            datasets: [
+              {
+                label: "Weekly Activity (Hours)",
+                data: [12, 19, 10, 17, 14, 16, 20],
+                backgroundColor: "#A5D6A7",
+                borderColor: "#4CAF50",
+                borderWidth: 1,
+                borderRadius: 5,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { display: false },
+                ticks: { callback: (value) => value + "h" },
+              },
+              x: { grid: { display: false } },
+            },
+          },
+        });
+      });
+    </script>
+  </body>
+</html>
